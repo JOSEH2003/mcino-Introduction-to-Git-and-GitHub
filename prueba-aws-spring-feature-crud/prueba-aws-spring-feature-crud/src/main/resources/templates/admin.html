@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Administrador</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+        }
+
+        /* LOGIN */
+        .login-container {
+            width: 320px;
+            margin: 150px auto;
+            background: white;
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .login-container h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            display: none;
+        }
+
+        /* PANEL */
+        .panel {
+            display: none;
+        }
+
+        header {
+            background: #222;
+            padding: 15px;
+        }
+
+        header a {
+            color: white;
+            margin-right: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-container" id="login">
+    <h2>Administrador</h2>
+    <input type="text" id="usuario" placeholder="Usuario">
+    <input type="password" id="password" placeholder="Contraseña">
+    <button onclick="login()">Ingresar</button>
+    <p class="error" id="error">Usuario o contraseña incorrectos</p>
+</div>
+
+<!-- PANEL ADMIN -->
+<div class="panel" id="panel">
+    <header>
+        <a onclick="mostrar('inicio')">Inicio</a>
+        <a onclick="mostrar('ventas')">Ventas</a>
+        <a onclick="mostrar('productos')">Productos</a>
+        <a onclick="mostrar('personas')">Personas</a>
+    </header>
+
+    <div class="container">
+
+        <!-- INICIO -->
+        <div id="inicio">
+            <h2>Bienvenido Administrador</h2>
+            <p>Panel de control general del sistema.</p>
+        </div>
+
+        <!-- VENTAS -->
+        <div id="ventas" style="display:none;">
+            <h2>Ventas realizadas</h2>
+
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Usuario</th>
+                    <th>Cantidad</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="v : ${ventas}">
+                    <td th:text="${v.id}"></td>
+                    <td th:text="${v.producto.nombre}"></td>
+                    <td th:text="${v.usuario.nombre}"></td>
+                    <td th:text="${v.cantidad}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PRODUCTOS -->
+        <div id="productos" style="display:none;">
+            <h2>Gestión de Productos</h2>
+
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Descripción</th>
+                    <th>Stock</th>
+                </tr>
+                <tr th:each="p : ${productos}">
+                    <td th:text="${p.id}"></td>
+                    <td th:text="${p.nombre}"></td>
+                    <td th:text="${p.precio}"></td>
+                    <td th:text="${p.descripcion}"></td>
+                    <td th:text="${p.stock}"></td>
+                </tr>
+            </table>
+
+            <h3>Agregar Producto</h3>
+            <form th:action="@{/view-productos/agregar}" 
+                  th:object="${productoNuevo}" 
+                  method="post">
+                <input type="text" th:field="*{nombre}" placeholder="Nombre" required>
+                <input type="number" step="0.01" th:field="*{precio}" placeholder="Precio" required>
+                <input type="text" th:field="*{descripcion}" placeholder="Descripción">
+                <input type="number" th:field="*{stock}" placeholder="Stock" required>
+                <button type="submit">Agregar</button>
+            </form>
+        </div>
+
+        <!-- PERSONAS -->
+        <div id="personas" style="display:none;">
+            <h2>Lista de Personas</h2>
+
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Edad</th>
+                </tr>
+                <tbody id="tabla-personas"></tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function login() {
+        const user = document.getElementById("usuario").value;
+        const pass = document.getElementById("password").value;
+
+        if (user === "admin" && pass === "admin") {
+            document.getElementById("login").style.display = "none";
+            document.getElementById("panel").style.display = "block";
+            mostrar('inicio');
+        } else {
+            document.getElementById("error").style.display = "block";
+        }
+    }
+
+    function mostrar(seccion) {
+        const secciones = ["inicio", "ventas", "productos", "personas"];
+        secciones.forEach(id => document.getElementById(id).style.display = "none");
+
+        document.getElementById(seccion).style.display = "block";
+
+        if (seccion === "personas") {
+            cargarPersonas();
+        }
+    }
+
+    function cargarPersonas() {
+        fetch('/api/personas')
+            .then(res => res.json())
+            .then(data => {
+                const tbody = document.getElementById("tabla-personas");
+                tbody.innerHTML = "";
+                data.forEach(p => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${p.id}</td>
+                            <td>${p.nombre}</td>
+                            <td>${p.apellido}</td>
+                            <td>${p.edad}</td>
+                        </tr>
+                    `;
+                });
+            })
+            .catch(err => console.error("Error cargando personas:", err));
+    }
+</script>
+
+</body>
+</html>

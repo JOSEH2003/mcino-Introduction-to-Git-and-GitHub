@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda de Productos</title>
+
+    <!-- ================= CSS ================= -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #1e293b;
+            color: white;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 26px;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+        }
+
+        main {
+            padding: 60px 8%;
+        }
+
+        main h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* GRID */
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        /* CARD */
+        .producto {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .producto img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .producto h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .producto p {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .precio {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 5px;
+        }
+
+        .stock {
+            font-size: 14px;
+            color: #16a34a;
+            margin-bottom: 15px;
+        }
+
+        .producto button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .producto button:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+        }
+    </style>
+    <!-- =============== FIN CSS =============== -->
+</head>
+
+<body>
+
+<header>
+    <h1>TechStore</h1>
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="productos1.html">Productos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="admin.html">👷</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Catálogo de Productos</h2>
+
+    <div class="productos">
+
+        <div class="producto">
+            <img src="https://img.icons8.com/color/200/laptop.png">
+            <h3>Laptop</h3>
+            <p>Laptop gamer</p>
+            <div class="precio">$1200.00</div>
+            <div class="stock">Stock: 5</div>
+            <button>Agregar al carrito</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://img.icons8.com/color/200/mouse.png">
+            <h3>Mouse</h3>
+            <p>Mouse inalámbrico</p>
+            <div class="precio">$25.50</div>
+            <div class="stock">Stock: 30</div>
+            <button>Agregar al carrito</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://img.icons8.com/color/200/keyboard.png">
+            <h3>Teclado</h3>
+            <p>Teclado mecánico</p>
+            <div class="precio">$80.00</div>
+            <div class="stock">Stock: 15</div>
+            <button>Agregar al carrito</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://img.icons8.com/color/200/monitor.png">
+            <h3>Monitor</h3>
+            <p>Monitor 24 pulgadas</p>
+            <div class="precio">$220.00</div>
+            <div class="stock">Stock: 10</div>
+            <button>Agregar al carrito</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://img.icons8.com/color/200/headphones.png">
+            <h3>Audífonos</h3>
+            <p>Audífonos bluetooth</p>
+            <div class="precio">$60.00</div>
+            <div class="stock">Stock: 20</div>
+            <button>Agregar al carrito</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://cdn-icons-png.flaticon.com/512/5885/5885829.png">
+            <h3>Impresora</h3>
+            <p>Impresora multifuncional</p>
+            <div class="precio">$150.00</div>
+            <div class="stock">Stock: 7</div>
+            <button>Agregar al carrito</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://img.icons8.com/color/200/webcam.png">
+            <h3>Webcam</h3>
+            <p>Webcam HD</p>
+            <div class="precio">$45.00</div>
+            <div class="stock">Stock: 12</div>
+            <button>Agregar al carrito</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://img.icons8.com/color/200/ssd.png">
+            <h3>Disco SSD</h3>
+            <p>SSD 1TB</p>
+            <div class="precio">$130.00</div>
+            <div class="stock">Stock: 9</div>
+            <button>Agregar al carrito</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://img.icons8.com/color/200/ram.png">
+            <h3>Memoria RAM</h3>
+            <p>RAM 16GB</p>
+            <div class="precio">$75.00</div>
+            <div class="stock">Stock: 18</div>
+            <button>Agregar al carrito</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://img.icons8.com/color/200/router.png">
+            <h3>Router</h3>
+            <p>Router WiFi 6</p>
+            <div class="precio">$95.00</div>
+            <div class="stock">Stock: 6</div>
+            <form th:action="@{/carrito/agregar}" method="post">
+            <input type="hidden" name="productoId" th:value="${p.id}">
+            <input type="hidden" name="usuarioId" th:value="${usuario.id}">
+            <button type="submit">
+                Agregar al carrito
+            </button>
+          </form>
+        </div>
+
+    </div>
+</main>
+
+
+
+<footer>
+    <p>&copy; 2026 TechStore</p>
+</footer>
+
+</body>
+</html>

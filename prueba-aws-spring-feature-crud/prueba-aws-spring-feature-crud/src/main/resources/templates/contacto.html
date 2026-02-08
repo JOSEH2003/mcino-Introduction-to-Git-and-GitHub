@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacto | TechStore</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e293b;
+            color: white;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        main {
+            padding: 70px 10%;
+        }
+
+        main h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        main p {
+            text-align: center;
+            font-size: 18px;
+            color: #475569;
+            margin-bottom: 50px;
+        }
+
+        .contactos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .contacto {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .contacto img {
+            width: 70px;
+            margin-bottom: 15px;
+        }
+
+        .contacto h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .contacto a {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 16px;
+            word-break: break-all;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>TechStore</h1>
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="productos1.html">Productos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="admin.html">👷</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Contáctanos</h2>
+    <p>Estamos disponibles para ayudarte por nuestros canales oficiales</p>
+
+    <div class="contactos">
+
+        <div class="contacto">
+            <img src="https://img.icons8.com/color/96/gmail-new.png">
+            <h3>Gmail</h3>
+            <a href="mailto:techstore.oficial@gmail.com">
+                techstore.oficial@gmail.com
+            </a>
+        </div>
+
+        <div class="contacto">
+            <img src="https://img.icons8.com/color/96/ms-outlook.png">
+            <h3>Hotmail</h3>
+            <a href="mailto:techstore_soporte@hotmail.com">
+                techstore_soporte@hotmail.com
+            </a>
+        </div>
+
+        <div class="contacto">
+            <img src="https://img.icons8.com/color/96/facebook-new.png">
+            <h3>Facebook</h3>
+            <a href="https://www.facebook.com/TechStore.Oficial" target="_blank">
+                facebook.com/TechStore.Oficial
+            </a>
+        </div>
+
+        <div class="contacto">
+            <img src="https://img.icons8.com/color/96/instagram-new.png">
+            <h3>Instagram</h3>
+            <a href="https://www.instagram.com/techstore.oficial" target="_blank">
+                @techstore.oficial
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 TechStore</p>
+</footer>
+
+</body>
+</html>
