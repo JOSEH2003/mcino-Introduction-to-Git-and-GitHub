@@ -1,0 +1,87 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+    color: #1e293b;
+}
+
+header {
+    background: #1e293b;
+    color: white;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    padding: 60px 10%;
+}
+
+.empresa {
+    margin-bottom: 60px;
+}
+
+.empresa h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.empresa p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #475569;
+    margin-bottom: 10px;
+}
+
+.equipo h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.miembros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.miembro {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.miembro img {
+    width: 80px;
+    margin-bottom: 15px;
+}
+
+.miembro h3 {
+    font-size: 18px;
+}
+
+footer {
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 80px;
+}

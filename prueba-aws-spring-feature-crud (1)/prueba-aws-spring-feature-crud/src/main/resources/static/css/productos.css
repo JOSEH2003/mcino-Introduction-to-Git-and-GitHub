@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+}
+
+/* HEADER */
+header {
+    background: #1e293b;
+    color: white;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* MAIN */
+main {
+    padding: 60px 8%;
+}
+
+main h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* GRID */
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+/* CARD */
+.producto {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.producto img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.producto h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.producto p {
+    color: #555;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.precio {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.stock {
+    font-size: 14px;
+    color: #16a34a;
+    margin-bottom: 15px;
+}
+
+/* BOTONES */
+.producto form {
+    margin-top: 10px; /* 👈 separación entre Agregar y Eliminar */
+}
+
+.producto button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    width: 100%;
+}
+
+.producto button:hover {
+    background: #1d4ed8;
+}
+
+/* FOOTER */
+footer {
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+/* CARD ADMIN */
+.admin-card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    margin-top: 60px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.admin-card h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* FORM ADMIN */
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-form input[type="text"],
+.admin-form input[type="number"],
+.admin-form input[type="file"] {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 15px;
+}
+
+/* FILA DOBLE */
+.fila {
+    display: flex;
+    gap: 15px;
+}
+
+.fila input {
+    flex: 1;
+}
+
+/* BOTÓN */
+.admin-form button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.admin-form button:hover {
+    background: #1d4ed8;
+}
